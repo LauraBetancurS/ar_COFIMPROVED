@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <title>Café Quindío — Experiencia AR</title>
+    <meta charset="utf-8">
+    <meta name="description" content="Café Quindío — Experiencia de Realidad Aumentada">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link type="text/css" href="./styles.css" rel="stylesheet"/>
+  </head>
+  <body>
+    <div class="bg-layer"></div>
+    <div class="steam-container">
+      <div class="steam s1"></div>
+      <div class="steam s2"></div>
+      <div class="steam s3"></div>
+    </div>
+    <div class="grain"></div>
+
+    <div class="page-wrapper">
+
+      <aside class="side-panel left-panel">
+        <div class="brand-block">
+          <span class="brand-eyebrow">Eje Cafetero · Colombia</span>
+          <h1 class="brand-name">Café<br><em>Quindío</em></h1>
+          <div class="brand-divider"></div>
+          <p class="brand-tagline">Una taza de origen.<br>Un universo de sabor.</p>
+        </div>
+        <div class="detail-block">
+          <div class="detail-item">
+            <span class="detail-label">Origen</span>
+            <span class="detail-value">Córdoba, Quindío</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Altitud</span>
+            <span class="detail-value">1.400 – 1.900 msnm</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Perfil</span>
+            <span class="detail-value">Chocolate · Caramelo · Cítrico</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Proceso</span>
+            <span class="detail-value">Lavado artesanal</span>
+          </div>
+        </div>
+        <div class="badge-ar">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="badge-icon">
+            <path d="M10 20 L10 10 L20 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M40 10 L50 10 L50 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M50 40 L50 50 L40 50" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M20 50 L10 50 L10 40" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="30" cy="30" r="8" stroke="currentColor" stroke-width="2" opacity="0.6"/>
+            <circle cx="30" cy="30" r="3" fill="currentColor"/>
+          </svg>
+          <span>Experiencia AR</span>
+        </div>
+      </aside>
+
+      <main class="viewer-container">
+        <div class="viewer-frame">
+          <model-viewer
+            src="composicion.glb"
+            ar
+            ar-modes="webxr scene-viewer quick-look"
+            camera-controls
+            tone-mapping="neutral"
+            poster="poster.webp"
+            shadow-intensity="1.2"
+            environment-image="pillars_1k.hdr"
+            exposure="1.1"
+            auto-rotate
+            auto-rotate-delay="2000"
+            rotation-per-second="12deg"
+          >
+            <button class="Hotspot" slot="hotspot-1"
+              data-position="1.4988019711497267m 3.4888705194722918m -1.7529218657865595m"
+              data-normal="0.9823571091983978m 0.1831500432737604m 0.037822898569346106m"
+              data-visibility-attribute="visible">
+              <div class="HotspotAnnotation">
+                <span class="hotspot-title">Café Chocolate</span>
+                <span class="hotspot-desc">En el corazón del Eje Cafetero colombiano, en la pintoresca región de Córdoba</span>
+              </div>
+            </button>
+            <div class="progress-bar hide" slot="progress-bar">
+              <div class="update-bar"></div>
+            </div>
+            <button slot="ar-button" id="ar-button">
+              <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
+                <path d="M3 6 L3 3 L6 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M14 3 L17 3 L17 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M17 14 L17 17 L14 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M6 17 L3 17 L3 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              Ver en tu espacio
+            </button>
+            <div id="ar-prompt">
+              <img src="ar_hand_prompt.png">
+            </div>
+          </model-viewer>
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+        </div>
+        <div class="viewer-hint">
+          <span class="hint-dot"></span>
+          Arrastra para explorar · Pellizca para escalar
+        </div>
+      </main>
+
+      <aside class="side-panel right-panel">
+        <div class="experience-label">
+          <span>XP</span>
+          <span>01</span>
+        </div>
+        <div class="story-block">
+          <h2 class="story-title">Del grano<br>a la taza</h2>
+          <p class="story-text">
+            Cada grano nace entre montañas cubiertas de niebla. Cultivado a mano, tostado con precisión, y ahora en tus manos — literalmente.
+          </p>
+          <p class="story-text">
+            Gira el modelo, explora sus capas, y llévalo a tu mesa con realidad aumentada.
+          </p>
+        </div>
+        <div class="cta-block">
+          <div class="flavor-wheel">
+            <div class="flavor-label">Notas de cata</div>
+            <div class="flavors">
+              <span class="flavor-chip">Chocolate oscuro</span>
+              <span class="flavor-chip">Panela</span>
+              <span class="flavor-chip">Naranja</span>
+              <span class="flavor-chip">Nuez</span>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-mark">
+          <div class="mark-line"></div>
+          <span class="mark-text">100% Colombiano</span>
+          <div class="mark-line"></div>
+        </div>
+      </aside>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.2.0/model-viewer.min.js"></script>
+  </body>
+</html>
